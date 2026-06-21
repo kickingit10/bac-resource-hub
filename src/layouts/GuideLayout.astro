@@ -1,0 +1,52 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+
+interface Crumb { label: string; href?: string; }
+interface Props {
+  title: string;
+  description: string;
+  lastUpdated?: Date;
+  crumbs: Crumb[];
+}
+const { title, description, lastUpdated, crumbs } = Astro.props;
+
+const site = Astro.site?.href ?? '';
+const articleJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: title,
+  description,
+  ...(lastUpdated && { dateModified: lastUpdated.toISOString() }),
+  mainEntityOfPage: { '@type': 'WebPage', '@id': new URL(Astro.url.pathname, Astro.site).href },
+};
+const breadcrumbJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: crumbs.map((c, i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    name: c.label,
+    ...(c.href && { item: new URL(c.href, site).href }),
+  })),
+};
+---
+
+<BaseLayout title={title} description={description} type="article" jsonLd={[articleJsonLd, breadcrumbJsonLd]}>
+  <article class="section">
+    <div class="container narrow">
+      <Breadcrumbs items={crumbs} />
+      <h1>{title}</h1>
+      {lastUpdated && (
+        <p class="updated">Last updated {lastUpdated.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}</p>
+      )}
+      <div class="prose">
+        <slot />
+      </div>
+    </div>
+  </article>
+</BaseLayout>
+
+<style>
+  .updated { color: var(--muted); font-size: 0.85rem; margin-top: -0.3rem; }
+</style>

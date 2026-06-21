@@ -1,0 +1,24 @@
+---
+import { getEntry } from 'astro:content';
+import GuideLayout from '../layouts/GuideLayout.astro';
+import AffiliateCTA from '../components/AffiliateCTA.astro';
+
+const entry = await getEntry('core', 'how-to-use-your-big-ass-calendar');
+if (!entry) throw new Error('Core engine content missing');
+const { Content } = await entry.render();
+
+const crumbs = [
+  { label: 'Home', href: '/' },
+  { label: 'The System' },
+];
+---
+
+<GuideLayout
+  title={entry.data.title}
+  description={entry.data.description}
+  lastUpdated={entry.data.lastUpdated}
+  crumbs={crumbs}
+>
+  <Content />
+  <AffiliateCTA text={entry.data.affiliateCtaText} hero={true} />
+</GuideLayout>

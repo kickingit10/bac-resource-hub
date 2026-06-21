@@ -1,0 +1,27 @@
+---
+import { AFFILIATE } from '../config/affiliate';
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="container">
+    <p class="disc">{AFFILIATE.disclosure} <a href="/disclosure">Full disclosure</a>.</p>
+    <p class="fine">
+      An independent fan-built resource for Big A## Calendar owners. Not affiliated with or endorsed by
+      The Big A## Calendar Company. &copy; {year}.
+    </p>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    border-top: 1px solid var(--border);
+    background: var(--bg-tint);
+    padding: 2rem 0;
+    margin-top: 3rem;
+    font-size: 0.85rem;
+    color: var(--muted);
+  }
+  .disc { margin-bottom: 0.5rem; }
+  .fine { margin: 0; }
+</style>

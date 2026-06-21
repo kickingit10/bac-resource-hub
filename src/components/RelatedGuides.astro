@@ -1,0 +1,31 @@
+---
+import { getCollection } from 'astro:content';
+
+interface Props { ids: string[]; }
+const { ids } = Astro.props;
+
+const all = await getCollection('guides', ({ data }) => !data.draft);
+const related = ids
+  .map((id) => all.find((g) => g.id.replace(/\.(md|mdx)$/, '') === id || g.id === id))
+  .filter((g): g is NonNullable<typeof g> => Boolean(g));
+---
+
+{
+  related.length > 0 && (
+    <section class="related">
+      <h2>Keep going</h2>
+      <div class="card-grid">
+        {related.map((g) => (
+          <a class="card" href={`/${g.data.audience}/${g.slug.split('/').pop()}`}>
+            <h3>{g.data.title}</h3>
+            <p>{g.data.description}</p>
+          </a>
+        ))}
+      </div>
+    </section>
+  )
+}
+
+<style>
+  .related { margin-top: 2.5rem; }
+</style>

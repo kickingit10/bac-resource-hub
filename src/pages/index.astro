@@ -1,0 +1,80 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { AUDIENCES, SITE_TITLE, SITE_DESCRIPTION } from '../config/site';
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: SITE_TITLE,
+  description: SITE_DESCRIPTION,
+  url: Astro.site?.href,
+};
+---
+
+<BaseLayout title={SITE_TITLE} description={SITE_DESCRIPTION} jsonLd={jsonLd}>
+  <!-- HERO — lead with the WHY (the life payoff), not the mechanics -->
+  <section class="section section--blue hero">
+    <div class="container narrow">
+      <p class="eyebrow" style="color: var(--yellow)">The owner’s guide</p>
+      <h1>You don’t lack time. You lack a system.</h1>
+      <p class="lede">
+        Your calendar is the most honest autobiography you’ll ever write. This is the free, independent
+        guide to actually using your Big A## Calendar — so this year becomes one you’ll remember, not one
+        that just happens to you.
+      </p>
+      <p>
+        <a class="btn btn--hero" href="/how-to-use-your-big-ass-calendar">Start here: the whole system</a>
+      </p>
+    </div>
+  </section>
+
+  <!-- WHY it works (payoff arc: F20 / F22 / F23 / F5) -->
+  <section class="section">
+    <div class="container narrow">
+      <h2>Why a wall calendar changes your year</h2>
+      <p>
+        Most planning tools tell you how to fill in a grid. The thing that actually changes your life is
+        seeing your whole year in one glance — and putting the things that matter on the wall <em>first</em>,
+        before work fills every gap. A handful of big experiences, a few new habits, one year-defining
+        challenge. That’s the difference between a busy year and a rich one.
+      </p>
+      <p>
+        It runs on a simple method Jesse Itzler calls <strong>1-6-4</strong>: one Misogi, six mini-adventures,
+        four winning habits. Everything on this site teaches you how to run it.
+      </p>
+      <p><a class="btn" href="/how-to-use-your-big-ass-calendar">Learn the 1-6-4 system →</a></p>
+    </div>
+  </section>
+
+  <!-- AUDIENCE HUBS -->
+  <section class="section section--tint">
+    <div class="container">
+      <h2>Find your version</h2>
+      <p>The same system, adapted to how you’ll actually use it.</p>
+      <div class="card-grid">
+        {AUDIENCES.map((a) => (
+          <a class="card" href={`/${a.slug}`}>
+            <span class="emoji" set:html={a.emoji} />
+            <h3>{a.label}</h3>
+            <p>{a.blurb}</p>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- SOCIAL PROOF -->
+  <section class="section">
+    <div class="container narrow proof">
+      <p><strong>300,000+</strong> people already run their year on a Big A## Calendar. This guide just
+      helps you get the most out of yours.</p>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .hero .lede { font-size: 1.25rem; color: var(--white); }
+  .hero .eyebrow { letter-spacing: 0.1em; }
+  .proof { text-align: center; font-size: 1.2rem; }
+  .proof strong { color: var(--blue); font-size: 1.5rem; }
+</style>

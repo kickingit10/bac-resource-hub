@@ -1,0 +1,78 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import AffiliateCTA from '../../components/AffiliateCTA.astro';
+import { AUDIENCES, getAudience } from '../../config/site';
+
+export async function getStaticPaths() {
+  return AUDIENCES.map((a) => ({ params: { audience: a.slug } }));
+}
+
+const { audience } = Astro.params;
+const meta = getAudience(audience!)!;
+
+const guides = (await getCollection('guides', ({ data }) => data.audience === audience && !data.draft))
+  .sort((a, b) => b.data.lastUpdated.valueOf() - a.data.lastUpdated.valueOf());
+
+const crumbs = [
+  { label: 'Home', href: '/' },
+  { label: meta.label, href: `/${meta.slug}` },
+];
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: crumbs.map((c, i) => ({
+    '@type': 'ListItem', position: i + 1, name: c.label,
+    item: new URL(c.href, Astro.site).href,
+  })),
+};
+---
+
+<BaseLayout
+  title={`Big A## Calendar for ${meta.label}`}
+  description={meta.blurb}
+  jsonLd={jsonLd}
+>
+  <section class="section">
+    <div class="container narrow">
+      <Breadcrumbs items={crumbs} />
+      <p class="eyebrow"><span set:html={meta.emoji} /> For {meta.label.toLowerCase()}</p>
+      <h1>Big A## Calendar for {meta.label}</h1>
+      <p class="lede">{meta.intro}</p>
+
+      <h2>The method, your way</h2>
+      <p>{meta.methodLine}</p>
+      <p>
+        New to the whole thing? Start with
+        <a href="/how-to-use-your-big-ass-calendar">the complete 1-6-4 system</a> — then come back here for
+        the {meta.label.toLowerCase()} version.
+      </p>
+    </div>
+  </section>
+
+  <section class="section section--tint">
+    <div class="container narrow">
+      <h2>Guides</h2>
+      {guides.length > 0 ? (
+        <div class="card-grid">
+          {guides.map((g) => (
+            <a class="card" href={`/${meta.slug}/${g.slug.split('/').pop()}`}>
+              <h3>{g.data.title}</h3>
+              <p>{g.data.description}</p>
+            </a>
+          ))}
+        </div>
+      ) : (
+        <p>The flagship {meta.label.toLowerCase()} guide is coming soon. In the meantime, the
+        <a href="/how-to-use-your-big-ass-calendar"> complete system</a> covers everything you need to start.</p>
+      )}
+      <AffiliateCTA />
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .lede { font-size: 1.2rem; }
+</style>

@@ -1,0 +1,36 @@
+---
+import { AFFILIATE } from '../config/affiliate';
+
+interface Props {
+  text?: string;
+  hero?: boolean;
+}
+const { text = AFFILIATE.defaultCtaText, hero = false } = Astro.props;
+---
+
+<div class="cta">
+  <a
+    class={`btn ${hero ? 'btn--hero' : ''}`}
+    href={AFFILIATE.url}
+    rel="sponsored nofollow noopener"
+    target="_blank"
+  >{text}</a>
+  <p class="cta-disc">{AFFILIATE.disclosure}</p>
+</div>
+
+<style>
+  .cta {
+    margin: 1.6rem 0;
+    padding: 1.2rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-card);
+    background: var(--white);
+    text-align: center;
+  }
+  .cta-disc {
+    margin: 0.7rem 0 0;
+    font-size: 0.78rem;
+    color: var(--muted);
+    line-height: 1.4;
+  }
+</style>

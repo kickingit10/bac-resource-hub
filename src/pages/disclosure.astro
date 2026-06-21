@@ -1,0 +1,37 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { AFFILIATE } from '../config/affiliate';
+---
+
+<BaseLayout
+  title="Affiliate Disclosure"
+  description="How this independent Big A## Calendar resource makes money, and our affiliate relationship."
+>
+  <section class="section">
+    <div class="container narrow prose">
+      <h1>Affiliate Disclosure</h1>
+      <p>{AFFILIATE.disclosure}</p>
+      <p>
+        This is an independent, fan-built resource for people who own (or are thinking about owning) a Big
+        A## Calendar. It is <strong>not affiliated with, sponsored by, or endorsed by</strong> The Big A##
+        Calendar Company.
+      </p>
+      <h2>How the links work</h2>
+      <p>
+        Some links on this site go to the official store via the {AFFILIATE.program} affiliate program. If
+        you click one and make a purchase, this site may earn a small commission — at <strong>no extra cost
+        to you</strong>. It never changes the price you pay.
+      </p>
+      <h2>Why you can trust the recommendations</h2>
+      <p>
+        Every guide here is written to be genuinely useful first. Affiliate links exist so the site can keep
+        the lights on, not to push you toward anything you don’t need. If a tip works just as well with the
+        calendar you already own, that’s what we’ll say.
+      </p>
+      <p>
+        This disclosure follows the U.S. Federal Trade Commission’s guidance on endorsements and affiliate
+        relationships.
+      </p>
+    </div>
+  </section>
+</BaseLayout>
