@@ -73,7 +73,7 @@ at a glance and the stuff you do *together* has its own color:
 
 The five colors in the box cover it. Want a color for *each kid* on top of that, or more categories? The set
 is just the starting point — grab a few extra themed [sticker packs](https://thebigasscalendar.com) and
-everyone (plus "Family") gets their own. *→ The full color guide and two other themes: [Your colors](/colors).*
+everyone (plus "Family") gets their own.
 
 ## Do this first
 

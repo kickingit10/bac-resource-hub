@@ -95,8 +95,7 @@ purple. Don’t overthink it; pick one ready-made theme and go:
 - **By Person (families):** one color per family member, plus a star for whole-family events.
 
 Use all five, but no more — five colors keeps it readable. Stickers move and the dry-erase wipes, so
-nothing is permanent. Adjust as the year changes. → For all three themes and the rules in full, see
-**[How to use your calendar colors](/colors)**.
+nothing is permanent. Adjust as the year changes.
 
 (And if you’re wondering what belongs on the wall calendar versus your planner, that’s its own thing:
 **[Calendar vs. Planner — what goes where](/calendar-vs-planner)**.)

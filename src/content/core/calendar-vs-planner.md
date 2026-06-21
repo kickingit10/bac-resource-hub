@@ -34,9 +34,24 @@ the calendar for the highlight reel.
 
 ## The Planner: the day-to-day
 
-The planner is the **weekly/daily workhorse**. It's where the long list lives — tasks, homework, lesson
-plans, training details, the things that need a checkbox, not a place on the wall. It's built for *doing*,
-where the calendar is built for *seeing*.
+The planner is the **weekly/daily workhorse**. It's where the long list lives — the tasks you have to
+finish: homework, deliverables, lesson plans, training details. The things that need a checkbox, not a place
+on the wall. It's built for *doing*, where the calendar is built for *seeing*.
+
+## And your work calendar?
+
+You've already got a third tool: your **work calendar** (Outlook, Google). That's where the *scheduling*
+lives — the meetings, the Zooms, the weekly status, the daily touchpoints. That stuff isn't memorable and it
+isn't a task to check off, so it doesn't belong on the wall **or** in your planner. Leave it where it is.
+
+So there are really **three jobs**:
+
+- 🧱 **The wall calendar** — what you'll *remember* (and only the *big* work earns a spot: a launch, a keynote, a major deadline, a work trip)
+- 📝 **The planner** — what you need to *do*
+- 💻 **Your work calendar** — where to *be*
+
+The Big A## Calendar doesn't replace your work calendar. It captures the big stuff that calendar was never
+meant to hold.
 
 ## What goes where — for you
 
