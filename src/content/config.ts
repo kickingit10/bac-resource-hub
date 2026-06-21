@@ -27,4 +27,18 @@ const core = defineCollection({
   }),
 });
 
-export const collections = { guides, core };
+// Rich per-audience hub pages (one entry per audience slug, id = the slug).
+// When an entry exists, /[audience]/ renders it as the flagship; otherwise a shell.
+const hubs = defineCollection({
+  type: 'content',
+  schema: z.object({
+    audience: z.enum(AUDIENCE_SLUGS),
+    title: z.string(),
+    description: z.string(),
+    lastUpdated: z.coerce.date(),
+    affiliateCtaText: z.string().optional(),
+    related: z.array(z.string()).default([]),
+  }),
+});
+
+export const collections = { guides, core, hubs };

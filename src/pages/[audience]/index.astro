@@ -1,5 +1,5 @@
 ---
-import { getCollection } from 'astro:content';
+import { getCollection, getEntry } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import AffiliateCTA from '../../components/AffiliateCTA.astro';
@@ -12,13 +12,25 @@ export async function getStaticPaths() {
 const { audience } = Astro.params;
 const meta = getAudience(audience!)!;
 
-const guides = (await getCollection('guides', ({ data }) => data.audience === audience && !data.draft))
-  .sort((a, b) => b.data.lastUpdated.valueOf() - a.data.lastUpdated.valueOf());
+// Rich hub content if it exists; otherwise fall back to the shell.
+const hub = await getEntry('hubs', audience!);
+const rendered = hub ? await hub.render() : null;
+const Content = rendered?.Content;
+
+// Shell-only: any guides for this audience
+const guides = hub
+  ? []
+  : (await getCollection('guides', ({ data }) => data.audience === audience && !data.draft))
+      .sort((a, b) => b.data.lastUpdated.valueOf() - a.data.lastUpdated.valueOf());
+
+const title = hub ? hub.data.title : `Big A## Calendar for ${meta.label}`;
+const description = hub ? hub.data.description : meta.blurb;
 
 const crumbs = [
   { label: 'Home', href: '/' },
   { label: meta.label, href: `/${meta.slug}` },
 ];
+const siblings = AUDIENCES.filter((a) => a.slug !== audience);
 
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -30,49 +42,75 @@ const jsonLd = {
 };
 ---
 
-<BaseLayout
-  title={`Big A## Calendar for ${meta.label}`}
-  description={meta.blurb}
-  jsonLd={jsonLd}
->
-  <section class="section">
-    <div class="container narrow">
-      <Breadcrumbs items={crumbs} />
-      <p class="eyebrow"><span set:html={meta.emoji} /> For {meta.label.toLowerCase()}</p>
-      <h1>Big A## Calendar for {meta.label}</h1>
-      <p class="lede">{meta.intro}</p>
-
-      <h2>The method, your way</h2>
-      <p>{meta.methodLine}</p>
-      <p>
-        New to the whole thing? Start with
-        <a href="/how-to-use-your-big-ass-calendar">the complete 1-6-4 system</a> — then come back here for
-        the {meta.label.toLowerCase()} version.
-      </p>
-    </div>
-  </section>
-
-  <section class="section section--tint">
-    <div class="container narrow">
-      <h2>Guides</h2>
-      {guides.length > 0 ? (
-        <div class="card-grid">
-          {guides.map((g) => (
-            <a class="card" href={`/${meta.slug}/${g.slug.split('/').pop()}`}>
-              <h3>{g.data.title}</h3>
-              <p>{g.data.description}</p>
-            </a>
-          ))}
+<BaseLayout title={title} description={description} jsonLd={jsonLd} type={hub ? 'article' : 'website'}>
+  {Content ? (
+    <article class="section">
+      <div class="container narrow">
+        <Breadcrumbs items={crumbs} />
+        <p class="eyebrow"><span set:html={meta.emoji} /> For {meta.label.toLowerCase()}</p>
+        <h1>{title}</h1>
+        <div class="prose">
+          <Content />
         </div>
-      ) : (
-        <p>The flagship {meta.label.toLowerCase()} guide is coming soon. In the meantime, the
-        <a href="/how-to-use-your-big-ass-calendar"> complete system</a> covers everything you need to start.</p>
-      )}
-      <AffiliateCTA />
-    </div>
-  </section>
+        <AffiliateCTA text={hub!.data.affiliateCtaText} hero={true} />
+
+        <section class="siblings">
+          <h2>Use it a different way</h2>
+          <div class="card-grid">
+            {siblings.map((a) => (
+              <a class="card" href={`/${a.slug}`}>
+                <span class="emoji" set:html={a.emoji} />
+                <h3>{a.label}</h3>
+                <p>{a.blurb}</p>
+              </a>
+            ))}
+          </div>
+        </section>
+      </div>
+    </article>
+  ) : (
+    <Fragment>
+      <section class="section">
+        <div class="container narrow">
+          <Breadcrumbs items={crumbs} />
+          <p class="eyebrow"><span set:html={meta.emoji} /> For {meta.label.toLowerCase()}</p>
+          <h1>{title}</h1>
+          <p class="lede">{meta.intro}</p>
+
+          <h2>The method, your way</h2>
+          <p>{meta.methodLine}</p>
+          <p>
+            New to the whole thing? Start with
+            <a href="/how-to-use-your-big-ass-calendar">the complete 1-6-4 system</a> — then come back here for
+            the {meta.label.toLowerCase()} version.
+          </p>
+        </div>
+      </section>
+
+      <section class="section section--tint">
+        <div class="container narrow">
+          <h2>Guides</h2>
+          {guides.length > 0 ? (
+            <div class="card-grid">
+              {guides.map((g) => (
+                <a class="card" href={`/${meta.slug}/${g.slug.split('/').pop()}`}>
+                  <h3>{g.data.title}</h3>
+                  <p>{g.data.description}</p>
+                </a>
+              ))}
+            </div>
+          ) : (
+            <p>The flagship {meta.label.toLowerCase()} guide is coming soon. In the meantime, the
+            <a href="/how-to-use-your-big-ass-calendar"> complete system</a> covers everything you need to start.</p>
+          )}
+          <AffiliateCTA />
+        </div>
+      </section>
+    </Fragment>
+  )}
 </BaseLayout>
 
 <style>
   .lede { font-size: 1.2rem; }
+  .siblings { margin-top: 2.5rem; }
 </style>

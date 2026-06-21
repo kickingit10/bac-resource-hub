@@ -119,6 +119,16 @@ img { max-width: 100%; height: auto; }
 }
 .prose code { background: var(--bg-tint); padding: 0.1rem 0.35rem; border-radius: 3px; font-size: 0.95em; }
 
+/* Calendar-vs-Planner two-column split (used in hub content) */
+.split { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 1.4rem 0; }
+.split-col { border: 1px solid var(--border); border-radius: var(--radius-card); padding: 1rem 1.2rem; background: var(--white); }
+.split-col.cal { border-top: 5px solid var(--blue); }
+.split-col.plan { border-top: 5px solid var(--orange); }
+.split-col h4 { margin-top: 0.2rem; color: var(--navy); }
+.split-col p { color: var(--muted); font-size: 0.92rem; }
+.split-col ul { margin-bottom: 0; }
+@media (max-width: 560px) { .split { grid-template-columns: 1fr; } }
+
 /* Breadcrumbs */
 .crumbs { font-size: 0.85rem; color: var(--muted); margin: 0.5rem 0 0; }
 .crumbs a { color: var(--muted); }
