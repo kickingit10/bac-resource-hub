@@ -28,6 +28,9 @@ const jsonLd = {
     </div>
   </section>
 
+  <!-- Product image band -->
+  <img class="hero-img" src="/images/calendar-wall.jpg" alt="The Big A## Calendar hanging on a wall, the whole year visible at a glance" loading="lazy" decoding="async" />
+
   <!-- WHY it works (payoff arc: F20 / F22 / F23 / F5) -->
   <section class="section">
     <div class="container narrow">
@@ -42,7 +45,31 @@ const jsonLd = {
         It runs on a simple method Jesse Itzler calls <strong>1-6-4</strong>: one Misogi, six mini-adventures,
         four winning habits. Everything on this site teaches you how to run it.
       </p>
-      <p><a class="btn" href="/how-to-use-your-big-ass-calendar">Learn the 1-6-4 system →</a></p>
+    </div>
+  </section>
+
+  <!-- START HERE: the three core pillars -->
+  <section class="section section--tint">
+    <div class="container">
+      <h2>Start here</h2>
+      <p>Three things nobody else spells out — and the heart of this guide.</p>
+      <div class="card-grid">
+        <a class="card" href="/how-to-use-your-big-ass-calendar">
+          <span class="emoji">📋</span>
+          <h3>The whole system</h3>
+          <p>Jesse’s full method, start to finish — well beyond the 1-6-4 basics.</p>
+        </a>
+        <a class="card" href="/calendar-vs-planner">
+          <span class="emoji">🆚</span>
+          <h3>Calendar vs. Planner</h3>
+          <p>What goes where — and why you’ll want both.</p>
+        </a>
+        <a class="card" href="/colors">
+          <span class="emoji">🎨</span>
+          <h3>Your colors</h3>
+          <p>3 ready-made color themes so your year reads at a glance.</p>
+        </a>
+      </div>
     </div>
   </section>
 
@@ -70,11 +97,30 @@ const jsonLd = {
       helps you get the most out of yours.</p>
     </div>
   </section>
+
+  <!-- CREDIT: the system behind it -->
+  <section class="section section--tint">
+    <div class="container narrow credit">
+      <img src="/images/team-jesse.jpg" alt="Jesse Itzler, creator of the Big A## Calendar" loading="lazy" decoding="async" />
+      <div>
+        <h2>The system behind it</h2>
+        <p>
+          The Big A## Calendar and the 1-6-4 method come from <strong>Jesse Itzler</strong> — entrepreneur,
+          endurance athlete, and serial life-resume builder. This guide simply collects his system in one
+          place and walks you through using it.
+        </p>
+      </div>
+    </div>
+  </section>
 </BaseLayout>
 
 <style>
   .hero .lede { font-size: 1.25rem; color: var(--white); }
   .hero .eyebrow { letter-spacing: 0.1em; }
+  .hero-img { display: block; width: 100%; max-height: 460px; object-fit: cover; }
   .proof { text-align: center; font-size: 1.2rem; }
   .proof strong { color: var(--blue); font-size: 1.5rem; }
+  .credit { display: flex; gap: 1.5rem; align-items: center; }
+  .credit img { width: 140px; height: 140px; border-radius: 50%; object-fit: cover; flex-shrink: 0; }
+  @media (max-width: 560px) { .credit { flex-direction: column; text-align: center; } }
 </style>

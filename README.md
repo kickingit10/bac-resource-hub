@@ -31,6 +31,13 @@ Add a guide: drop a Markdown file in `src/content/guides/<audience>/<slug>.md` w
 (`title`, `description`, `audience`, `lastUpdated`, `related[]`, optional `affiliateCtaText`). It
 auto-appears on that hub. Link related guides by id (e.g. `personal/plan-your-year`).
 
+## Images
+Product/lifestyle/team images live in `public/images/` and are referenced by absolute path
+(`/images/<name>`). Source originals live in the campaign repo at
+`BIG ASS CALENDAR/prototype/images/` — when Scott adds new ones there, copy the needed files into
+`public/images/` (use clean, hyphenated names). These are BAC's real product images, used here for a
+prototype shown to the BAC team; swap them if the site is ever run independently.
+
 ## Deploy (Vercel)
 Push to GitHub → import in Vercel (Astro preset, zero config) → it builds `npm run build` and serves
 `dist/`. **Set the production domain** in Vercel and update `SITE` in `astro.config.mjs` +

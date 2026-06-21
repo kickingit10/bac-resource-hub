@@ -41,14 +41,14 @@ export const AUDIENCES: Audience[] = [
   },
   {
     slug: 'coaches',
-    label: 'Coaches',
+    label: 'Strength & Sports Coaches',
     nav: 'Coaches',
-    emoji: '\u{1F9E9}',
-    blurb: 'Use a year-at-a-glance wall calendar with your clients.',
+    emoji: '\u{1F3C0}',
+    blurb: 'Map a whole season on one wall — games, training blocks, off-time.',
     intro:
-      'A wall calendar is a coaching tool: it makes a client’s year visible, holds them accountable between sessions, and turns vague goals into dated commitments. Here is how coaches put it to work.',
+      'A year-at-a-glance wall calendar puts an entire season in front of your athletes: game and competition days, training blocks, deloads, and the breaks in between. Everyone sees where the season is going and what this week is building toward. Here is how strength and sports coaches run it.',
     methodLine:
-      'For coaches, the Misogi becomes the client’s flagship goal, the mini-adventures keep them out of a rut, and the four winning habits are the between-session reps you track together.',
+      'For a team, the “rocks” go up first — game days, meets, and the off-season — then each training block (your lift groups and themed phases) gets its color, and the season-defining goal becomes the team’s Misogi.',
   },
   {
     slug: 'teachers',

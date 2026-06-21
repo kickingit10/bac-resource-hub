@@ -8,7 +8,7 @@ export const AFFILIATE = {
   url: 'https://thebigasscalendar.com/?ref=PLACEHOLDER',
   program: 'Shopify Collabs',
   defaultCtaText: 'Get your Big A## Calendar',
-  // FTC-required disclosure shown near every affiliate link.
+  // Affiliate disclosure shown near every affiliate link (kept for FTC awareness).
   disclosure:
-    'This is an independent resource. Some links are affiliate links — if you buy through them I may earn a small commission at no extra cost to you.',
+    'Some links here are affiliate links — a purchase through them may earn a small commission at no extra cost to you.',
 };

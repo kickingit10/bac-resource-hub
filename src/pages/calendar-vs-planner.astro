@@ -1,0 +1,24 @@
+---
+import { getEntry } from 'astro:content';
+import GuideLayout from '../layouts/GuideLayout.astro';
+import AffiliateCTA from '../components/AffiliateCTA.astro';
+
+const entry = await getEntry('core', 'calendar-vs-planner');
+if (!entry) throw new Error('calendar-vs-planner content missing');
+const { Content } = await entry.render();
+
+const crumbs = [
+  { label: 'Home', href: '/' },
+  { label: 'Calendar vs. Planner' },
+];
+---
+
+<GuideLayout
+  title={entry.data.title}
+  description={entry.data.description}
+  lastUpdated={entry.data.lastUpdated}
+  crumbs={crumbs}
+>
+  <Content />
+  <AffiliateCTA text={entry.data.affiliateCtaText} hero={true} />
+</GuideLayout>

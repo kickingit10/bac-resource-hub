@@ -44,6 +44,8 @@ That’s the whole year on one wall.
 
 ### 1 — Your Misogi
 
+<img src="/images/164-misogi.jpeg" alt="The Misogi — one year-defining challenge" loading="lazy" decoding="async" />
+
 A **Misogi** is one year-defining challenge — the single thing that, when you look back, makes this
 *“the year I did that.”* It should be hard enough that you’re not sure you can do it.
 
@@ -55,6 +57,8 @@ A **Misogi** is one year-defining challenge — the single thing that, when you 
 
 ### 6 — Mini-adventures (Kevin’s Rule)
 
+<img src="/images/164-kevins-rule.jpeg" alt="Kevin's Rule — six mini-adventures a year" loading="lazy" decoding="async" />
+
 Named after a friend named Kevin: **every other month, do one thing outside your routine.** A hike, a
 polar plunge, a cooking class, a museum, a weekend somewhere new. Six a year.
 
@@ -63,6 +67,8 @@ polar plunge, a cooking class, a museum, a weekend somewhere new. Six a year.
 - Six a year for thirty years is 180 experiences you wouldn’t otherwise have had.
 
 ### 4 — Winning habits
+
+<img src="/images/164-winning-habits.jpeg" alt="Four winning habits — one added each quarter" loading="lazy" decoding="async" />
 
 Don’t try to change your whole life in January. **Add one new habit per quarter** — four across the year.
 
@@ -89,7 +95,11 @@ purple. Don’t overthink it; pick one ready-made theme and go:
 - **By Person (families):** one color per family member, plus a star for whole-family events.
 
 Use all five, but no more — five colors keeps it readable. Stickers move and the dry-erase wipes, so
-nothing is permanent. Adjust as the year changes.
+nothing is permanent. Adjust as the year changes. → For all three themes and the rules in full, see
+**[How to use your calendar colors](/colors)**.
+
+(And if you’re wondering what belongs on the wall calendar versus your planner, that’s its own thing:
+**[Calendar vs. Planner — what goes where](/calendar-vs-planner)**.)
 
 ## Keep it alive all year
 
