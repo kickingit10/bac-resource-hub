@@ -110,6 +110,16 @@ img { max-width: 100%; height: auto; }
 
 /* Prose (markdown content) */
 .prose { max-width: 740px; }
+/* Content images: center, round, and cap so smaller source photos don't upscale and blur */
+.prose img {
+  display: block;
+  width: auto;
+  max-width: min(100%, 600px);
+  height: auto;
+  margin: 1.5rem auto;
+  border-radius: var(--radius-card);
+  border: 1px solid var(--border);
+}
 .prose h2 { margin-top: 2.4rem; padding-top: 0.6rem; border-top: 2px solid var(--bg-tint); }
 .prose h3 { color: var(--blue-deep); }
 .prose blockquote {
