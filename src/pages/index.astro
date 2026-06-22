@@ -28,8 +28,10 @@ const jsonLd = {
     </div>
   </section>
 
-  <!-- Product image band -->
-  <img class="hero-img" src="/images/calendar-wall.jpg" alt="The Big A## Calendar hanging on a wall, the whole year visible at a glance" loading="lazy" decoding="async" />
+  <!-- Product image -->
+  <div class="container">
+    <img class="hero-img" src="/images/calendar-wall.jpg" alt="The Big A## Calendar hanging on a wall, the whole year visible at a glance" loading="lazy" decoding="async" />
+  </div>
 
   <!-- WHY it works (payoff arc: F20 / F22 / F23 / F5) -->
   <section class="section">
@@ -112,7 +114,7 @@ const jsonLd = {
 <style>
   .hero .lede { font-size: 1.25rem; color: var(--white); }
   .hero .eyebrow { letter-spacing: 0.1em; }
-  .hero-img { display: block; width: 100%; max-height: 460px; object-fit: cover; }
+  .hero-img { display: block; width: 100%; height: auto; border-radius: var(--radius-card); margin: 1.5rem auto; }
   .proof { text-align: center; font-size: 1.2rem; }
   .proof strong { color: var(--blue); font-size: 1.5rem; }
   .credit { display: flex; gap: 1.5rem; align-items: center; }

@@ -42,40 +42,44 @@ fix everything. You have to fix the things that move the score.
 The core method is called **1-6-4**: **one** Misogi, **six** mini-adventures, **four** winning habits.
 That’s the whole year on one wall.
 
-### 1 — Your Misogi
+<div class="media-text">
+  <div class="mt-media"><img src="/images/164-misogi.jpeg" alt="The Misogi — one year-defining challenge" loading="lazy" decoding="async" /></div>
+  <div class="mt-body">
+    <h3>1 — Your Misogi</h3>
+    <p>A <strong>Misogi</strong> is your one big, <strong>year-defining</strong> thing — the single goal that, when you look back, makes this <em>“the year I did that.”</em> Go BIG.</p>
+    <ul>
+      <li>It does <strong>not</strong> have to be athletic — a trip, a business goal, learning piano, writing a book.</li>
+      <li>Pick <strong>one</strong>. Give it a reserved color or a star so it doesn’t blend into the other 300 entries.</li>
+      <li>Don’t negotiate the goal — the plan can change a hundred times; the goal stays put.</li>
+    </ul>
+  </div>
+</div>
 
-<img src="/images/164-misogi.jpeg" alt="The Misogi — one year-defining challenge" loading="lazy" decoding="async" />
+<div class="media-text media-text--reverse">
+  <div class="mt-media"><img src="/images/164-kevins-rule.jpeg" alt="Kevin's Rule — six mini-adventures a year" loading="lazy" decoding="async" /></div>
+  <div class="mt-body">
+    <h3>6 — Mini-adventures (Kevin’s Rule)</h3>
+    <p>Named after a friend named Kevin: <strong>every other month, do one thing outside your routine</strong> — a hike, a polar plunge, a cooking class, a museum, a weekend somewhere new. Six a year.</p>
+    <ul>
+      <li>They don’t have to be expensive — a polar plunge costs a subway token. The point is novelty, not money.</li>
+      <li>Put them on the wall <em>now</em>, in advance — that’s what makes them actually happen.</li>
+      <li>Six a year for thirty years is 180 experiences you’d never have had.</li>
+    </ul>
+  </div>
+</div>
 
-A **Misogi** is one year-defining challenge — the single thing that, when you look back, makes this
-*“the year I did that.”* It should be hard enough that you’re not sure you can do it.
-
-- It does **not** have to be athletic. It can be a trip, a business goal, learning piano, writing a book,
-  a hard conversation you’ve avoided for years.
-- Pick **one**. The power is in its singularity. Give it a reserved spot on the wall so it doesn’t look
-  like the other 300 entries — a star, a box, its own color.
-- Don’t negotiate the goal. The plan to get there can change a hundred times; the goal stays put.
-
-### 6 — Mini-adventures (Kevin’s Rule)
-
-<img src="/images/164-kevins-rule.jpeg" alt="Kevin's Rule — six mini-adventures a year" loading="lazy" decoding="async" />
-
-Named after a friend named Kevin: **every other month, do one thing outside your routine.** A hike, a
-polar plunge, a cooking class, a museum, a weekend somewhere new. Six a year.
-
-- They don’t have to be expensive. A polar plunge costs a subway token. The point is novelty, not money.
-- Put them on the calendar *now*, in advance — that’s what makes them actually happen.
-- Six a year for thirty years is 180 experiences you wouldn’t otherwise have had.
-
-### 4 — Winning habits
-
-<img src="/images/164-winning-habits.jpeg" alt="Four winning habits — one added each quarter" loading="lazy" decoding="async" />
-
-Don’t try to change your whole life in January. **Add one new habit per quarter** — four across the year.
-
-- Pick small, repeatable things: 100 oz of water, ten minutes of meditation, a daily walk, five stretches
-  before coffee. Add a new one only when the last has stuck.
-- Tracking is the whole game. Write it down and check it off daily — that’s what the stickers are for.
-- One habit a quarter sounds slow. That’s the point: four that *stick* beats twelve that don’t.
+<div class="media-text">
+  <div class="mt-media"><img src="/images/164-winning-habits.jpeg" alt="Four winning habits — one added each quarter" loading="lazy" decoding="async" /></div>
+  <div class="mt-body">
+    <h3>4 — Winning habits</h3>
+    <p>Don’t try to change your whole life in January. <strong>Add one new habit per quarter</strong> — four across the year.</p>
+    <ul>
+      <li>Pick small, repeatable things: 100 oz of water, ten minutes of meditation, a daily walk. Add a new one only when the last has stuck.</li>
+      <li>Tracking is the whole game — write it down and check it off daily. That’s what the stickers are for.</li>
+      <li>Four habits that <em>stick</em> beat twelve that don’t.</li>
+    </ul>
+  </div>
+</div>
 
 ## Put it on the wall: colors and “rocks first”
 
