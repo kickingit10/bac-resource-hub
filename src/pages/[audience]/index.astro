@@ -54,6 +54,12 @@ const jsonLd = {
         </div>
         <AffiliateCTA text={hub!.data.affiliateCtaText} hero={true} />
 
+        <aside class="concept-aside">
+          <p><strong>A concept:</strong> a <a href="/offers">membership for the system</a> — the full
+          calendar-and-planner setup, shipped every year, so you never have to reorder. (A rough prototype
+          idea.)</p>
+        </aside>
+
         <section class="siblings">
           <h2>Use it a different way</h2>
           <div class="card-grid">
@@ -113,4 +119,10 @@ const jsonLd = {
 <style>
   .lede { font-size: 1.2rem; }
   .siblings { margin-top: 2.5rem; }
+  .concept-aside {
+    margin: 1.6rem 0; padding: 0.9rem 1.2rem;
+    border: 1px dashed var(--border); border-left: 4px solid var(--blue);
+    border-radius: var(--radius-card); background: var(--bg-tint);
+  }
+  .concept-aside p { margin: 0; font-size: 0.95rem; color: var(--navy); }
 </style>

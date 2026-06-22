@@ -2,162 +2,152 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 
-const title = 'Four ways to get more people on the system — a prototype';
+const title = 'A membership for the Big A## system — a concept';
 const description =
-  'An independent demonstration by Scott Levine: three seasonal bundles + a Nov-1 auto-ship membership that could get more people onto the Big A## Calendar system. Prototype only — illustrative products and prices, not official.';
+  'A concept for keeping people on the system: the full calendar-and-planner system as a membership that ships every year, so owners never have to remember to reorder. Illustrative prices — a product idea, not a live offer.';
 
 const crumbs = [
   { label: 'Home', href: '/' },
-  { label: 'Offers (prototype)' },
+  { label: 'Membership (concept)' },
 ];
 
-// Illustrative figures sourced from docs/offers-plan.xlsx (regular = sum of real catalog SKUs,
-// project.md crawl 2026-06-16/20). Every price here is an ASSUMPTION, not a BAC number.
-const bundles = [
-  {
-    name: 'Black Friday Bundle',
-    tag: 'The whole year, gifted',
-    inThebox: 'Calendar + Sticker Kit + Frame + dry-erase marker',
-    regular: '154.96',
-    price: '119',
-    discount: '23%',
-    when: 'Launches for November (BFCM)',
-    why: 'They’re already buying gifts — one click hands a whole family their year.',
-  },
-  {
-    name: 'Christmas-in-July Bundle',
-    tag: 'A guilt-free fresh start',
-    inThebox: 'Mid-Year Academic Calendar (2026–27) + Sticker Kit',
-    regular: '79.98',
-    price: '59',
-    discount: '26%',
-    when: 'Launches in July',
-    why: 'Half the year’s gone and people feel behind — a second on-ramp with no January guilt.',
-  },
-  {
-    name: 'Kid / Student Bundle',
-    tag: 'The whole school year, one box',
-    inThebox: 'Big Class Academic Planner + Big Class Calendar + Class Stickers',
-    regular: '104.97',
-    price: '79',
-    discount: '25%',
-    when: 'Launches for August (back-to-school)',
-    why: 'Back-to-school is the family and teacher version of New Year’s — one purchase sets up the year.',
-  },
-];
-
+// Illustrative member pricing. Regular value = sum of real catalog SKUs (project.md, verified 2026-06-20):
+// Calendar $49.99 / Mini $39.99 · Planner $49.99 · Sticker Kit $29.99 · Habit Tracker $9.99.
+// Each tier shows BIG by default; the Mini/Big toggle swaps the price + value via data-attributes.
 const tiers = [
   {
     name: 'The Calendar',
     role: 'Entry',
-    includes: 'Calendar + Sticker Kit',
-    value: '84.97',
-    price: '69',
-    discount: '19%',
-    target: 'Solo goal-setter',
+    blurb: 'The core habit, on repeat.',
+    includes: 'Your calendar + the Sticker Kit, shipped every year.',
     perk: 'First pick of new colors',
+    priceBig: '$69/yr', priceMini: '$59/yr',
+    wasBig: '$79.98', wasMini: '$69.98',
+    img: '/images/product-calendar.png',
+    imgBig: '/images/product-calendar.png', imgMini: '/images/product-mini.png',
+    swapImg: true,
     anchor: false,
   },
   {
     name: 'The System',
-    role: 'Goldilocks',
-    includes: 'Calendar + Planner + Sticker Kit + Habit Tracker',
-    value: '154.94',
-    price: '119',
-    discount: '23%',
-    target: 'Serious planner',
+    role: 'The whole thing',
+    blurb: 'Calendar + planner — the combo nobody sells.',
+    includes: 'Calendar + Planner + Sticker Kit + Habit Tracker. Both halves of Jesse’s system, together.',
     perk: 'Member-only stickers + early access',
-    anchor: false,
+    priceBig: '$119/yr', priceMini: '$109/yr',
+    wasBig: '$139.96', wasMini: '$129.96',
+    img: '/images/planner-and-calendar.webp',
+    swapImg: false,
+    anchor: true,
   },
   {
     name: 'Family / Ultimate',
-    role: 'Anchor',
-    includes:
-      '2 calendars (family + personal) + Planner + full sticker library + Habit packs + Greeting-Card set + optional Academic add-on',
-    value: '304.87',
-    price: '229',
-    discount: '25%',
-    target: 'Whole household',
+    role: 'The whole house',
+    blurb: 'Everyone on one system.',
+    includes: '2 calendars (family + personal) + Planner + full sticker library + Habit packs + Greeting Cards.',
     perk: 'Family onboarding, priority, bonus cards',
-    anchor: true,
+    priceBig: '$229/yr', priceMini: '$209/yr',
+    wasBig: '$304.87', wasMini: '$284.87',
+    img: '/images/product-planner.png',
+    swapImg: false,
+    anchor: false,
   },
 ];
 ---
 
 <BaseLayout title={title} description={description} type="article">
-  <!-- Prototype banner: this is NOT an official BAC product/price -->
+  <!-- Concept disclaimer (kept slim + factual for integrity) -->
   <div class="proto-banner" role="note">
-    <strong>⚠ Prototype.</strong> An independent demonstration built by Scott Levine — <em>not</em> an official
-    Big A## Calendar product, price, or offer. Contents and prices below are <strong>illustrative</strong>
-    starting points; the real numbers are BAC’s to set. No live checkout.
+    <strong>Concept mockup.</strong> A product idea with illustrative prices — not a live Big A## Calendar
+    offer, and no checkout.
   </div>
 
+  <!-- HERO: the yearly re-buy friction → the membership fix -->
   <section class="section">
     <div class="container narrow">
       <Breadcrumbs items={crumbs} />
-      <p class="eyebrow">Built, not pitched</p>
-      <h1>Four ways to get more people on the system</h1>
+      <p class="eyebrow">A membership idea</p>
+      <h1>Stay on the system — without the yearly reorder</h1>
       <p class="lede">
-        People love the calendar — but today, getting one takes effort: you have to remember, decide, and
-        actively re-buy every January. Most won’t. These four offers remove that friction at four moments
-        people are <em>already</em> in the right mindset.
+        Right now, staying on the system is a decision you have to make again every single year: remember to
+        come back, click through the cart, reorder, re-pick your colors. Most people mean to — and a lot of
+        them quietly fall off.
       </p>
-      <p class="thesis">
-        The three seasonal bundles are how people get <strong>in</strong>. The membership is how they
-        <strong>stay</strong> — more people on the wall, year after year. The road to 5 million calendars,
-        because of the impact, not the money.
+      <p>
+        A membership turns that yearly decision into something automatic. Next year’s calendar — and planner —
+        just show up before January, so the wall is never blank when the new year starts. The same people, on
+        the system, year after year.
+      </p>
+      <p><a class="btn" href="#membership">See the tiers ↓</a></p>
+    </div>
+  </section>
+
+  <!-- IMPACT band -->
+  <section class="section section--blue">
+    <div class="container narrow impact">
+      <h2>This isn’t really about the money</h2>
+      <p>
+        <strong>300,000+ lives changed</strong> so far. The point of getting that to <strong>5 million</strong>
+        — then <strong>10 million</strong> — isn’t the revenue. It’s 5 million, then 10 million walls with
+        someone’s actual life on them: the trips, the goals, the habits, the year they’ll remember. Keeping
+        people on the system is how that number grows. That’s the impact.
       </p>
     </div>
   </section>
 
-  <section class="section section--tint">
-    <div class="container">
-      <h2>The 3 seasonal bundles <span class="sub">— how people get in</span></h2>
-      <p class="section-note">Near-zero new lift — each is a bundle of SKUs BAC already sells, packaged
-        around a moment.</p>
-      <div class="card-grid offers">
-        {bundles.map((b) => (
-          <div class="card offer">
-            <h3>{b.name}</h3>
-            <p class="offer-tag">“{b.tag}”</p>
-            <p class="offer-box">{b.inThebox}</p>
-            <div class="price-row">
-              <span class="price">${b.price}</span>
-              <span class="was">${b.regular}</span>
-              <span class="save">Save {b.discount}</span>
-            </div>
-            <p class="illus">Illustrative price</p>
-            <p class="offer-why"><strong>Why now:</strong> {b.why}</p>
-            <p class="offer-when">{b.when}</p>
-            <button type="button" class="btn btn--demo" aria-disabled="true" disabled>Demo only</button>
-          </div>
-        ))}
+  <!-- ELIGIBILITY: members come from owners -->
+  <section class="section">
+    <div class="container narrow">
+      <h2>Members come from owners</h2>
+      <p>
+        You don’t start as a member — you start as an owner. Buy your first calendar like anyone else, then
+        switch to a membership to stay on the system. That keeps the membership a loyalty perk for people
+        who’ve actually committed to it, not a first-year discount to grab and leave.
+      </p>
+      <div class="steps">
+        <div class="step"><span class="step-n">1</span><div><strong>Buy your first calendar</strong><p>The normal way — full price, one time.</p></div></div>
+        <div class="step"><span class="step-n">2</span><div><strong>Switch to a membership</strong><p>Now you’re a returning owner — unlock member pricing.</p></div></div>
+        <div class="step"><span class="step-n">3</span><div><strong>Never reorder again</strong><p>It ships every year, before January.</p></div></div>
       </div>
     </div>
   </section>
 
-  <section class="section">
+  <!-- MEMBERSHIP TIERS -->
+  <section class="section section--tint" id="membership">
     <div class="container">
-      <h2>The membership <span class="sub">— never an empty wall</span></h2>
-      <p class="section-note">
-        Auto-renews every <strong>Nov 1</strong>, so next year’s calendar lands <em>before</em> resolution
-        season — the wall is never blank in January. Three tiers, so people pick their level instead of
-        bouncing.
-      </p>
+      <h2>Pick your level</h2>
+      <p class="section-note">Three tiers, billed once a year, auto-shipping before the new year. Cancel or
+        change anytime.</p>
+
+      <div class="size-toggle" role="group" aria-label="Calendar size">
+        <span class="size-label">Calendar size:</span>
+        <button type="button" data-size-btn="big" aria-pressed="true" class="size-btn is-active">Big (4ft × 3ft)</button>
+        <button type="button" data-size-btn="mini" aria-pressed="false" class="size-btn">Mini (26" × 18")</button>
+        <span class="size-help">Short on wall space? The Mini fits a door.</span>
+      </div>
+
       <div class="card-grid tiers">
         {tiers.map((t) => (
           <div class={`card tier ${t.anchor ? 'tier--anchor' : ''}`}>
-            {t.anchor && <span class="ribbon">The premium anchor</span>}
+            {t.anchor && <span class="ribbon">The whole system</span>}
+            <div class="tier-media">
+              <img
+                src={t.img}
+                data-img-big={t.swapImg ? t.imgBig : undefined}
+                data-img-mini={t.swapImg ? t.imgMini : undefined}
+                alt={`${t.name} — Big A## Calendar membership tier`}
+                loading="lazy" decoding="async"
+              />
+            </div>
             <p class="tier-role">{t.role}</p>
             <h3>{t.name}</h3>
+            <p class="tier-blurb">{t.blurb}</p>
             <div class="price-row">
-              <span class="price">${t.price}<span class="per">/yr</span></span>
-              <span class="was">${t.value}</span>
-              <span class="save">Save {t.discount}</span>
+              <span class="price" data-big={t.priceBig} data-mini={t.priceMini}>{t.priceBig}</span>
+              <span class="was" data-big={t.wasBig} data-mini={t.wasMini}>{t.wasBig}</span>
             </div>
             <p class="illus">Illustrative price</p>
             <p class="tier-includes">{t.includes}</p>
-            <p class="tier-meta"><strong>For:</strong> {t.target}</p>
             <p class="tier-meta"><strong>Member perk:</strong> {t.perk}</p>
             <button type="button" class="btn btn--demo" aria-disabled="true" disabled>Demo only</button>
           </div>
@@ -166,96 +156,123 @@ const tiers = [
     </div>
   </section>
 
-  <section class="section section--tint">
+  <!-- THE GAP: the bundle BAC doesn't offer yet -->
+  <section class="section">
     <div class="container narrow">
-      <h2>Why the membership is more than a discount</h2>
+      <h2>The bundle they don’t offer — yet</h2>
       <p>
-        A once-a-year product is a relationship you have to re-win every January. Auto-ship turns that into a
-        habit you keep — and a wall calendar is an unusually <em>sticky</em> subscription: it’s physically in
-        front of you every day for a year, so it dodges the churn cliff most subscriptions hit by month three.
+        BAC already sells six bundles. Every one of them packages a <em>single</em> kind of product — a
+        calendar with stickers, <em>or</em> a planner with stickers. Not one puts the <strong>calendar and the
+        planner together</strong>.
       </p>
-      <ul class="ltv">
-        <li>Subscription buyers are typically worth <strong>3–5× a one-time buyer</strong> at the same gross
-          margin.</li>
-        <li>That’s roughly <strong>8–18 lifetime orders</strong> vs. 1–1.5 for a one-time buyer.</li>
-        <li>In brands that run one, members are often <strong>~20–30% of customers but 60–70% of
-          revenue</strong>.</li>
-      </ul>
-      <p class="bench-note">
-        These are <strong>public DTC benchmarks, not BAC actuals</strong> — they show the <em>shape</em> of
-        the math, not a forecast. Sourcing in <code>docs/offers-plan.xlsx</code> and the project’s evidence
-        base.
+      <p>
+        But Jesse’s system runs on both: the <strong>wall calendar</strong> is the year you’ll remember; the
+        <strong>planner</strong> is the day-to-day that makes it happen. <em>(That split is the whole point of
+        <a href="/calendar-vs-planner">Calendar vs. Planner</a>.)</em>
+      </p>
+      <p>
+        Owners already piece it together by hand. I buy both every January and reorder each year — and plenty
+        of people run the system the same way, two separate purchases at a time. A <strong>complete-system
+        bundle</strong> (or the membership above) pairs them, prices them as a deal, and gives those buyers a
+        reason to commit to the whole system at once — right when they feel like they’re getting one.
       </p>
     </div>
   </section>
 
-  <section class="section">
+  <section class="section section--tint">
     <div class="container narrow closing">
       <p>
-        <strong>No agenda.</strong> These are built so you can look at them, not so you have to decide
-        anything. Prices and contents are illustrative; the real ones are yours to set.
+        A concept for keeping people on the system — and growing the number of walls with a real life on them.
+        Prices and contents are illustrative starting points.
       </p>
       <p><a href="/">← Back to the owner’s guide</a></p>
     </div>
   </section>
 </BaseLayout>
 
+<script>
+  const root = document.getElementById('membership');
+  if (root) {
+    const btns = root.querySelectorAll('[data-size-btn]');
+    const setSize = (size) => {
+      root.querySelectorAll('[data-big]').forEach((el) => { el.textContent = el.dataset[size]; });
+      root.querySelectorAll('[data-img-big]').forEach((img) => {
+        img.src = size === 'mini' ? img.dataset.imgMini : img.dataset.imgBig;
+      });
+      btns.forEach((b) => {
+        const active = b.dataset.sizeBtn === size;
+        b.setAttribute('aria-pressed', String(active));
+        b.classList.toggle('is-active', active);
+      });
+    };
+    btns.forEach((b) => b.addEventListener('click', () => setSize(b.dataset.sizeBtn)));
+  }
+</script>
+
 <style>
   .proto-banner {
-    background: var(--yellow);
-    color: var(--navy);
+    background: var(--yellow); color: var(--navy);
     border-bottom: 3px solid var(--orange);
-    padding: 0.85rem 1.25rem;
-    font-size: 0.92rem;
-    line-height: 1.45;
-    text-align: center;
+    padding: 0.7rem 1.25rem; font-size: 0.9rem; line-height: 1.45; text-align: center;
   }
   .proto-banner strong { color: var(--navy); }
 
   .lede { font-size: 1.2rem; }
-  .thesis {
-    font-size: 1.1rem;
-    border-left: 4px solid var(--orange);
-    background: var(--bg-tint);
-    padding: 0.8rem 1.1rem;
-    color: var(--navy);
-  }
-  .sub { color: var(--muted); font-family: var(--font-display); }
   .section-note { color: var(--muted); max-width: 640px; }
 
-  /* Offer + tier cards */
-  .offers .offer, .tiers .tier { display: flex; flex-direction: column; position: relative; }
-  .offer-tag { color: var(--blue); font-style: italic; margin: 0 0 0.5rem; }
-  .offer-box, .tier-includes { color: var(--text); font-size: 0.95rem; margin: 0 0 0.6rem; }
-  .offer-why { font-size: 0.92rem; color: var(--muted); }
-  .offer-when { font-size: 0.85rem; color: var(--blue-deep); text-transform: uppercase;
-    letter-spacing: 0.04em; font-family: var(--font-display); margin: 0 0 0.8rem; }
+  /* Impact band */
+  .impact p { font-size: 1.15rem; color: var(--white); }
+  .impact strong { color: var(--yellow); }
 
-  .price-row { display: flex; align-items: baseline; gap: 0.6rem; flex-wrap: wrap; margin-top: 0.3rem; }
-  .price { font-family: var(--font-display); font-size: 2.1rem; color: var(--navy); line-height: 1; }
-  .price .per { font-size: 1.1rem; color: var(--muted); }
-  .was { color: var(--muted); text-decoration: line-through; font-size: 1.05rem; }
-  .save { background: var(--bg-tint); color: var(--blue-deep); font-size: 0.78rem; padding: 0.15rem 0.5rem;
-    border-radius: 999px; font-weight: 700; }
-  .illus { font-size: 0.72rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em;
-    margin: 0.25rem 0 0.7rem; }
+  /* Eligibility steps */
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin: 1.4rem 0 0; }
+  .step { display: flex; gap: 0.7rem; align-items: flex-start; }
+  .step-n {
+    flex-shrink: 0; width: 2rem; height: 2rem; border-radius: 50%;
+    background: var(--blue); color: var(--white); font-family: var(--font-display);
+    display: grid; place-items: center; font-size: 1.1rem;
+  }
+  .step p { font-size: 0.9rem; color: var(--muted); margin: 0.1rem 0 0; }
+  @media (max-width: 760px) { .steps { grid-template-columns: 1fr; } }
 
+  /* Size toggle */
+  .size-toggle { display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap; margin: 0.5rem 0 1.4rem; }
+  .size-label { font-family: var(--font-display); text-transform: uppercase; letter-spacing: 0.04em;
+    color: var(--navy); font-size: 0.95rem; }
+  .size-btn {
+    font-family: var(--font-display); text-transform: uppercase; letter-spacing: 0.03em; font-size: 0.95rem;
+    padding: 0.4rem 0.9rem; border-radius: 999px; border: 2px solid var(--blue);
+    background: transparent; color: var(--blue); cursor: pointer;
+  }
+  .size-btn.is-active { background: var(--blue); color: var(--white); }
+  .size-help { font-size: 0.85rem; color: var(--muted); }
+
+  /* Tier cards (product-card style) */
+  .tiers .tier { display: flex; flex-direction: column; position: relative; }
+  .tier-media {
+    background: var(--white); border: 1px solid var(--border); border-radius: var(--radius-card);
+    aspect-ratio: 3 / 2; display: grid; place-items: center; overflow: hidden; margin-bottom: 0.9rem;
+  }
+  .tier-media img { width: 100%; height: 100%; object-fit: contain; padding: 0.6rem; }
   .tier-role { font-family: var(--font-display); text-transform: uppercase; letter-spacing: 0.06em;
     color: var(--blue); font-size: 0.85rem; margin: 0; }
+  .tier-blurb { color: var(--blue-deep); font-style: italic; margin: 0.1rem 0 0.5rem; }
+  .tier-includes { color: var(--text); font-size: 0.95rem; margin: 0 0 0.6rem; }
   .tier-meta { font-size: 0.9rem; color: var(--muted); margin: 0 0 0.3rem; }
   .tier--anchor { border-top: 5px solid var(--orange); }
   .ribbon { position: absolute; top: -0.8rem; right: 1rem; background: var(--orange); color: var(--navy);
     font-family: var(--font-display); text-transform: uppercase; letter-spacing: 0.04em; font-size: 0.75rem;
     padding: 0.2rem 0.6rem; border-radius: 999px; }
 
-  /* Demo button — visibly non-functional, never a live checkout */
+  .price-row { display: flex; align-items: baseline; gap: 0.6rem; flex-wrap: wrap; margin-top: 0.2rem; }
+  .price { font-family: var(--font-display); font-size: 2rem; color: var(--navy); line-height: 1; }
+  .was { color: var(--muted); text-decoration: line-through; font-size: 1.05rem; }
+  .illus { font-size: 0.72rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em;
+    margin: 0.25rem 0 0.7rem; }
+
   .btn--demo { margin-top: auto; background: transparent; color: var(--muted); border: 2px dashed var(--border);
     cursor: not-allowed; font-size: 0.95rem; align-self: flex-start; }
   .btn--demo:hover { background: transparent; color: var(--muted); border-color: var(--border); }
 
-  .ltv li { margin: 0.4rem 0; }
-  .bench-note { font-size: 0.85rem; color: var(--muted); }
   .closing { color: var(--muted); }
-
-  /* card-grid is already responsive (auto-fit, stacks under ~760px) — adaptive per brand standard */
 </style>
