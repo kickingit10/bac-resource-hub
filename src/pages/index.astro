@@ -12,26 +12,26 @@ const jsonLd = {
 ---
 
 <BaseLayout title={SITE_TITLE} description={SITE_DESCRIPTION} jsonLd={jsonLd}>
-  <!-- HERO — lead with the WHY (the life payoff), not the mechanics -->
+  <!-- HERO — two-column: copy left, product image right -->
   <section class="section section--blue hero">
-    <div class="container narrow">
-      <p class="eyebrow" style="color: var(--yellow)">The owner’s guide</p>
-      <h1>You don’t lack time. You lack a system.</h1>
-      <p class="lede">
-        Your calendar is the most honest autobiography you’ll ever write. This is the free, independent
-        guide to actually using your Big A## Calendar — so this year becomes one you’ll remember, not one
-        that just happens to you.
-      </p>
-      <p>
-        <a class="btn btn--hero" href="/how-to-use-your-big-ass-calendar">Start here: the whole system</a>
-      </p>
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow" style="color: var(--yellow)">The owner’s guide</p>
+        <h1>You don’t lack time. You lack a system.</h1>
+        <p class="lede">
+          Your calendar is the most honest autobiography you’ll ever write. This is the free guide to
+          actually using your Big A## Calendar — so this year becomes one you’ll remember, not one that
+          just happens to you.
+        </p>
+        <p>
+          <a class="btn btn--hero" href="/how-to-use-your-big-ass-calendar">Start here: the whole system</a>
+        </p>
+      </div>
+      <div class="hero-media">
+        <img src="/images/calendar-wall.jpg" alt="The Big A## Calendar on a wall, the whole year at a glance" loading="eager" decoding="async" />
+      </div>
     </div>
   </section>
-
-  <!-- Product image -->
-  <div class="container">
-    <img class="hero-img" src="/images/calendar-wall.jpg" alt="The Big A## Calendar hanging on a wall, the whole year visible at a glance" loading="lazy" decoding="async" />
-  </div>
 
   <!-- WHY it works (payoff arc: F20 / F22 / F23 / F5) -->
   <section class="section">
@@ -112,9 +112,13 @@ const jsonLd = {
 </BaseLayout>
 
 <style>
-  .hero .lede { font-size: 1.25rem; color: var(--white); }
+  .hero .lede { font-size: 1.2rem; color: var(--white); }
   .hero .eyebrow { letter-spacing: 0.1em; }
-  .hero-img { display: block; width: 100%; height: auto; border-radius: var(--radius-card); margin: 1.5rem auto; }
+  .hero-grid { display: grid; grid-template-columns: 1.05fr 1fr; gap: 2.5rem; align-items: center; }
+  .hero-media img { display: block; width: 100%; height: auto; border-radius: var(--radius-card); }
+  @media (max-width: 760px) {
+    .hero-grid { grid-template-columns: 1fr; gap: 1.5rem; }
+  }
   .proof { text-align: center; font-size: 1.2rem; }
   .proof strong { color: var(--blue); font-size: 1.5rem; }
   .credit { display: flex; gap: 1.5rem; align-items: center; }
