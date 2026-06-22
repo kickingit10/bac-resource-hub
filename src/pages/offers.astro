@@ -2,7 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 
-const title = 'A membership for the Big A## system — a concept';
+const title = 'A membership for the Big A## Calendar system — a concept';
 const description =
   'A concept for keeping people on the system: the full calendar-and-planner system as a membership that ships every year, so owners never have to remember to reorder. Illustrative prices — a product idea, not a live offer.';
 
@@ -11,46 +11,58 @@ const crumbs = [
   { label: 'Membership (concept)' },
 ];
 
+const CAL = '/images/product-calendar.png';
+const MINI = '/images/product-mini.png';
+const PLAN = '/images/product-planner.png';
+const STK = '/images/product-stickers.png';
+
 // Illustrative member pricing. Regular value = sum of real catalog SKUs (project.md, verified 2026-06-20):
 // Calendar $49.99 / Mini $39.99 · Planner $49.99 · Sticker Kit $29.99 · Habit Tracker $9.99.
-// Each tier shows BIG by default; the Mini/Big toggle swaps the price + value via data-attributes.
+// Each tier shows BIG by default; the Mini/Big toggle swaps the price + calendar thumbnail via data-attrs.
 const tiers = [
   {
     name: 'The Calendar',
     role: 'Entry',
     blurb: 'The core habit, on repeat.',
-    includes: 'Your calendar + the Sticker Kit, shipped every year.',
     perk: 'First pick of new colors',
     priceBig: '$69/yr', priceMini: '$59/yr',
     wasBig: '$79.98', wasMini: '$69.98',
-    img: '/images/product-calendar.png',
-    imgBig: '/images/product-calendar.png', imgMini: '/images/product-mini.png',
-    swapImg: true,
     anchor: false,
+    thumbs: [
+      { img: CAL, mini: MINI, label: 'Calendar' },
+      { img: STK, label: 'Sticker Kit' },
+    ],
+    includes: ['The Big A## Calendar (your size)', 'The Big A## Sticker Kit', 'Dry-erase marker'],
   },
   {
     name: 'The System',
     role: 'The whole thing',
     blurb: 'Calendar + planner — the combo nobody sells.',
-    includes: 'Calendar + Planner + Sticker Kit + Habit Tracker. Both halves of Jesse’s system, together.',
     perk: 'Member-only stickers + early access',
     priceBig: '$119/yr', priceMini: '$109/yr',
     wasBig: '$139.96', wasMini: '$129.96',
-    img: '/images/planner-and-calendar.webp',
-    swapImg: false,
     anchor: true,
+    thumbs: [
+      { img: CAL, mini: MINI, label: 'Calendar' },
+      { img: PLAN, label: 'Planner' },
+      { img: STK, label: 'Sticker Kit' },
+    ],
+    includes: ['The Big A## Calendar (your size)', 'The Big A## Planner', 'The Big A## Sticker Kit', 'Habit Tracker'],
   },
   {
     name: 'Family / Ultimate',
     role: 'The whole house',
     blurb: 'Everyone on one system.',
-    includes: '2 calendars (family + personal) + Planner + full sticker library + Habit packs + Greeting Cards.',
     perk: 'Family onboarding, priority, bonus cards',
     priceBig: '$229/yr', priceMini: '$209/yr',
     wasBig: '$304.87', wasMini: '$284.87',
-    img: '/images/product-planner.png',
-    swapImg: false,
     anchor: false,
+    thumbs: [
+      { img: CAL, mini: MINI, label: '2 Calendars' },
+      { img: PLAN, label: 'Planner' },
+      { img: STK, label: 'Stickers' },
+    ],
+    includes: ['2 calendars (family + personal)', 'The Big A## Planner', 'Full sticker library', 'Habit packs', 'Greeting-Card set'],
   },
 ];
 ---
@@ -62,52 +74,52 @@ const tiers = [
     offer, and no checkout.
   </div>
 
-  <!-- HERO: the yearly re-buy friction → the membership fix -->
+  <!-- HERO: the concept + the gap it fills -->
   <section class="section">
     <div class="container narrow">
       <Breadcrumbs items={crumbs} />
-      <p class="eyebrow">A membership idea</p>
-      <h1>Stay on the system — without the yearly reorder</h1>
+      <p class="eyebrow">A concept</p>
+      <h1>What if you never had to reorder?</h1>
       <p class="lede">
-        Right now, staying on the system is a decision you have to make again every single year: remember to
-        come back, click through the cart, reorder, re-pick your colors. Most people mean to — and a lot of
-        them quietly fall off.
+        Here’s a rough idea I sketched as an owner — and the gap behind it. Today there’s no way to buy the
+        full system together: the Big A## Calendar and the Big A## Planner are sold separately, and reordered
+        separately, every single year.
       </p>
       <p>
-        A membership turns that yearly decision into something automatic. Next year’s calendar — and planner —
-        just show up before January, so the wall is never blank when the new year starts. The same people, on
-        the system, year after year.
+        This is what closing that gap could look like — one membership for the whole system, shipped to you
+        each year. Staying on it becomes automatic instead of a yearly to-do.
       </p>
       <p><a class="btn" href="#membership">See the tiers ↓</a></p>
     </div>
   </section>
 
-  <!-- IMPACT band -->
+  <!-- IMPACT band (positive framing) -->
   <section class="section section--blue">
     <div class="container narrow impact">
-      <h2>This isn’t really about the money</h2>
+      <h2>It’s about impact</h2>
       <p>
-        <strong>300,000+ lives changed</strong> so far. The point of getting that to <strong>5 million</strong>
-        — then <strong>10 million</strong> — isn’t the revenue. It’s 5 million, then 10 million walls with
-        someone’s actual life on them: the trips, the goals, the habits, the year they’ll remember. Keeping
-        people on the system is how that number grows. That’s the impact.
+        <strong>300,000+ lives changed</strong> so far. Getting that to <strong>5 million</strong> — then
+        <strong>10 million</strong> — means that many more walls with someone’s actual life on them: the trips,
+        the goals, the habits, the year they’ll remember. The more people who stay on the system, the bigger
+        that gets. That’s the win.
       </p>
     </div>
   </section>
 
-  <!-- ELIGIBILITY: members come from owners -->
+  <!-- ELIGIBILITY: members come from owners (opt in now, billed next year) -->
   <section class="section">
     <div class="container narrow">
       <h2>Members come from owners</h2>
       <p>
-        You don’t start as a member — you start as an owner. Buy your first calendar like anyone else, then
-        switch to a membership to stay on the system. That keeps the membership a loyalty perk for people
-        who’ve actually committed to it, not a first-year discount to grab and leave.
+        You don’t start as a member — you start as an owner. On your first purchase you can opt in to next
+        year’s membership right at checkout; you’re not billed until next year, when the new system actually
+        ships. That keeps the membership a loyalty perk for people who’ve already committed — not a first-year
+        discount to grab and leave.
       </p>
       <div class="steps">
-        <div class="step"><span class="step-n">1</span><div><strong>Buy your first calendar</strong><p>The normal way — full price, one time.</p></div></div>
-        <div class="step"><span class="step-n">2</span><div><strong>Switch to a membership</strong><p>Now you’re a returning owner — unlock member pricing.</p></div></div>
-        <div class="step"><span class="step-n">3</span><div><strong>Never reorder again</strong><p>It ships every year, before January.</p></div></div>
+        <div class="step"><span class="step-n">1</span><div><strong>Buy your first calendar</strong><p>One time, full price, like anyone else.</p></div></div>
+        <div class="step"><span class="step-n">2</span><div><strong>Opt in to next year</strong><p>Add the membership at checkout — nothing extra charged now.</p></div></div>
+        <div class="step"><span class="step-n">3</span><div><strong>It ships next year</strong><p>You’re billed the member price when it arrives. Never reorder again.</p></div></div>
       </div>
     </div>
   </section>
@@ -130,24 +142,37 @@ const tiers = [
         {tiers.map((t) => (
           <div class={`card tier ${t.anchor ? 'tier--anchor' : ''}`}>
             {t.anchor && <span class="ribbon">The whole system</span>}
-            <div class="tier-media">
-              <img
-                src={t.img}
-                data-img-big={t.swapImg ? t.imgBig : undefined}
-                data-img-mini={t.swapImg ? t.imgMini : undefined}
-                alt={`${t.name} — Big A## Calendar membership tier`}
-                loading="lazy" decoding="async"
-              />
+
+            <div class="tier-thumbs">
+              {t.thumbs.map((th) => (
+                <figure class="thumb">
+                  <img
+                    src={th.img}
+                    data-img-big={th.mini ? th.img : undefined}
+                    data-img-mini={th.mini || undefined}
+                    alt={th.label}
+                    loading="lazy" decoding="async"
+                  />
+                  <figcaption>{th.label}</figcaption>
+                </figure>
+              ))}
             </div>
+
             <p class="tier-role">{t.role}</p>
             <h3>{t.name}</h3>
             <p class="tier-blurb">{t.blurb}</p>
+
             <div class="price-row">
               <span class="price" data-big={t.priceBig} data-mini={t.priceMini}>{t.priceBig}</span>
               <span class="was" data-big={t.wasBig} data-mini={t.wasMini}>{t.wasBig}</span>
             </div>
-            <p class="illus">Illustrative price</p>
-            <p class="tier-includes">{t.includes}</p>
+            <p class="illus">Illustrative member price</p>
+
+            <p class="includes-label">What’s included</p>
+            <ul class="includes">
+              {t.includes.map((i) => <li>{i}</li>)}
+            </ul>
+
             <p class="tier-meta"><strong>Member perk:</strong> {t.perk}</p>
             <button type="button" class="btn btn--demo" aria-disabled="true" disabled>Demo only</button>
           </div>
@@ -156,14 +181,14 @@ const tiers = [
     </div>
   </section>
 
-  <!-- THE GAP: the bundle BAC doesn't offer yet -->
+  <!-- THE GAP: the bundle they don't offer yet -->
   <section class="section">
     <div class="container narrow">
       <h2>The bundle they don’t offer — yet</h2>
       <p>
-        BAC already sells six bundles. Every one of them packages a <em>single</em> kind of product — a
-        calendar with stickers, <em>or</em> a planner with stickers. Not one puts the <strong>calendar and the
-        planner together</strong>.
+        The Big A## Calendar already sells six bundles. Every one of them packages a <em>single</em> kind of
+        product — a calendar with stickers, <em>or</em> a planner with stickers. Not one puts the
+        <strong>calendar and the planner together</strong>.
       </p>
       <p>
         But Jesse’s system runs on both: the <strong>wall calendar</strong> is the year you’ll remember; the
@@ -247,17 +272,20 @@ const tiers = [
   .size-btn.is-active { background: var(--blue); color: var(--white); }
   .size-help { font-size: 0.85rem; color: var(--muted); }
 
-  /* Tier cards (product-card style) */
+  /* Tier cards */
   .tiers .tier { display: flex; flex-direction: column; position: relative; }
-  .tier-media {
-    background: var(--white); border: 1px solid var(--border); border-radius: var(--radius-card);
-    aspect-ratio: 3 / 2; display: grid; place-items: center; overflow: hidden; margin-bottom: 0.9rem;
-  }
-  .tier-media img { width: 100%; height: 100%; object-fit: contain; padding: 0.6rem; }
+
+  /* Included-products thumbnail row */
+  .tier-thumbs { display: grid; grid-template-columns: repeat(auto-fit, minmax(58px, 1fr)); gap: 0.5rem;
+    margin-bottom: 0.9rem; }
+  .thumb { margin: 0; text-align: center; }
+  .thumb img { width: 100%; aspect-ratio: 1; object-fit: contain; background: var(--white);
+    border: 1px solid var(--border); border-radius: 6px; padding: 0.3rem; }
+  .thumb figcaption { font-size: 0.68rem; color: var(--muted); margin-top: 0.2rem; line-height: 1.1; }
+
   .tier-role { font-family: var(--font-display); text-transform: uppercase; letter-spacing: 0.06em;
     color: var(--blue); font-size: 0.85rem; margin: 0; }
   .tier-blurb { color: var(--blue-deep); font-style: italic; margin: 0.1rem 0 0.5rem; }
-  .tier-includes { color: var(--text); font-size: 0.95rem; margin: 0 0 0.6rem; }
   .tier-meta { font-size: 0.9rem; color: var(--muted); margin: 0 0 0.3rem; }
   .tier--anchor { border-top: 5px solid var(--orange); }
   .ribbon { position: absolute; top: -0.8rem; right: 1rem; background: var(--orange); color: var(--navy);
@@ -268,7 +296,16 @@ const tiers = [
   .price { font-family: var(--font-display); font-size: 2rem; color: var(--navy); line-height: 1; }
   .was { color: var(--muted); text-decoration: line-through; font-size: 1.05rem; }
   .illus { font-size: 0.72rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em;
-    margin: 0.25rem 0 0.7rem; }
+    margin: 0.25rem 0 0.8rem; }
+
+  /* Checkmark "what's included" list (mirrors the real bundle cards) */
+  .includes-label { font-family: var(--font-display); text-transform: uppercase; letter-spacing: 0.04em;
+    color: var(--navy); font-size: 0.85rem; margin: 0 0 0.4rem; }
+  .includes { list-style: none; padding: 0; margin: 0 0 0.8rem; }
+  .includes li { position: relative; padding-left: 1.5rem; font-size: 0.92rem; margin: 0.25rem 0;
+    color: var(--text); }
+  .includes li::before { content: "✓"; position: absolute; left: 0; top: 0; color: var(--blue);
+    font-weight: 700; }
 
   .btn--demo { margin-top: auto; background: transparent; color: var(--muted); border: 2px dashed var(--border);
     cursor: not-allowed; font-size: 0.95rem; align-self: flex-start; }

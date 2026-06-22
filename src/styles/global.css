@@ -129,7 +129,7 @@ img { max-width: 100%; height: auto; }
 }
 .prose code { background: var(--bg-tint); padding: 0.1rem 0.35rem; border-radius: 3px; font-size: 0.95em; }
 
-/* Media + text two-column blocks (BAC "Impact theme" style), used in the 1-6-4 */
+/* Media + text two-column blocks (Big A## Calendar "Impact theme" style), used in the 1-6-4 */
 .media-text {
   display: grid;
   grid-template-columns: 1fr 1fr;

@@ -61,7 +61,7 @@ single big-picture view of your year. *(More on the split: [Calendar vs. Planner
 
 One person, one wall — the method in its purest form:
 
-- **1 Misogi** — your one big, year-defining thing. In BAC's own words: *"A Misogi is a year-defining event.
+- **1 Misogi** — your one big, year-defining thing. In the Big A## Calendar's own words: *"A Misogi is a year-defining event.
   Choose one challenging goal that sets the tone for the entire year. Go BIG! It could be a physical
   challenge, a trip, a business goal, or something on your bucket list. When you look back, you'll remember
   the year as the year you did this."* Pick one, and give it a reserved color or a star so it stands out from
