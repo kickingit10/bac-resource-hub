@@ -40,7 +40,8 @@ Two tools, two jobs:
 </div>
 
 **Here's where it matters for learning:** when a student writes the assignment down *by hand*, it sticks —
-research links handwriting to better memory and follow-through than tapping a due date into a phone. The
+research links handwriting to better memory and follow-through than tapping a due date into a phone ([Mueller
+& Oppenheimer, 2014](https://journals.sagepub.com/doi/abs/10.1177/0956797614524581)). The
 planner is how a kid builds the habit of running their own week — an executive-function skill that outlasts
 any single class.
 

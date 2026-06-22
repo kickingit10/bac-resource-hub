@@ -53,7 +53,8 @@ what that calendar was never meant to.
 
 **One planner, or two?** Your call. Want a hard line between work and life? Keep a separate work planner and
 personal planner — research on work-life boundaries finds "separators" carry less work-life conflict when
-they keep the two apart. Prefer it all in one place? One planner's fine. Either way, the wall stays the
+they keep the two apart ([Kossek & Lautsch, 2012](https://journals.sagepub.com/doi/10.1177/2041386611436264)).
+Prefer it all in one place? One planner's fine. Either way, the wall stays the
 single big-picture view of your year. *(More on the split: [Calendar vs. Planner](/calendar-vs-planner).)*
 
 ## Your 1-6-4

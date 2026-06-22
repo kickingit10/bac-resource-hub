@@ -41,7 +41,9 @@ holds the **running list**. For a family, that split is simple:
 
 The planner is really an individual tool, so each kid can have their own — the same way an adult runs their
 own (that's the [Personal](/personal) version). And it's on paper for a reason: **writing things down by
-hand helps kids actually learn and remember them**, instead of just tapping a screen. Keep the wall for what
+hand helps kids actually learn and remember them** ([Mueller & Oppenheimer,
+2014](https://journals.sagepub.com/doi/abs/10.1177/0956797614524581)), instead of just tapping a screen. Keep
+the wall for what
 you'll look back on; let the planner carry the day-to-day. *(New to which-is-which? → [Calendar vs.
 Planner](/calendar-vs-planner).)*
 

@@ -38,7 +38,8 @@ every day, a marker, and a sheet of stickers.
 </div>
 
 The split teaches a real lesson: the difference between what you're *looking forward to* and what you've
-*got to do*. And writing the homework down by hand — not tapping it into a screen — helps it actually stick.
+*got to do*. And writing the homework down by hand — not tapping it into a screen — helps it actually stick
+([Mueller & Oppenheimer, 2014](https://journals.sagepub.com/doi/abs/10.1177/0956797614524581)).
 Little kids can start with just the calendar and stickers; the planner comes later, when there's homework to
 track.
 
